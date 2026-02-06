@@ -3,6 +3,9 @@ package com.brunosantos.crm.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -16,4 +19,6 @@ public class Client {
     private Long id;
     private String name;
     private String email;
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
+    private List<Contact> contacts = new ArrayList<>();
 }
